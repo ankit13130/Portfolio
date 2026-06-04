@@ -1,0 +1,33 @@
+<nav class="navbar" [class.scrolled]="scrolled()" role="navigation" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo" (click)="navigate($event, 'hero')">Ankit<span class="dot">.</span></a>
+
+  <div class="nav-links">
+    @for (link of navLinks; track link.id) {
+      <a [href]="'#' + link.id"
+         [class.active]="scroll.activeSection() === link.id"
+         (click)="navigate($event, link.id)">
+        {{ link.label }}
+      </a>
+    }
+  </div>
+
+  <div class="nav-actions">
+    <button class="btn-theme" (click)="theme.toggle()"
+            [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'">
+      {{ theme.isDark() ? '☀️' : '🌙' }}
+    </button>
+    <a [href]="'mailto:' + data.email" class="btn-cta">Hire Me →</a>
+    <button class="hamburger" (click)="mobileOpen.update(v => !v)"
+            [attr.aria-expanded]="mobileOpen()" aria-label="Toggle navigation">
+      <span [class.open]="mobileOpen()"></span>
+      <span [class.open]="mobileOpen()"></span>
+      <span [class.open]="mobileOpen()"></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" [class.open]="mobileOpen()" role="dialog" aria-label="Mobile navigation">
+  @for (link of navLinks; track link.id) {
+    <a [href]="'#' + link.id" (click)="navigate($event, link.id)">{{ link.label }}</a>
+  }
+</div>

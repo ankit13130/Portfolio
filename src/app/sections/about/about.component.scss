@@ -1,0 +1,64 @@
+.about-section {
+  background: var(--bg-2);
+  padding: clamp(4rem,8vw,7rem) clamp(1.5rem,8vw,12rem);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 4rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem,3.5vw,2.5rem);
+  font-weight: 700; line-height: 1.2;
+  letter-spacing: -0.02em; color: var(--text);
+}
+
+p { color: var(--text-2); line-height: 1.75; margin-top: 1.25rem; }
+
+.highlights {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.75rem;
+}
+
+.highlight-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+  &:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .h-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  h4 { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+  p  { font-size: 0.8rem; color: var(--text-3); margin: 0; }
+}
+
+.about-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.sidebar-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-sm);
+}
+
+.card-label {
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-3); margin-bottom: 0.75rem; font-weight: 600; font-family: var(--font-body);
+}
+
+.info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.85rem; padding: 0.4rem 0; border-bottom: 1px solid var(--border);
+  &:last-child { border-bottom: none; }
+  span:first-child { color: var(--text-3); }
+  span:last-child  { font-weight: 500; color: var(--text); }
+  .open { color: #22c55e !important; }
+}
+
+.link { font-size: 0.8rem; color: var(--accent); font-weight: 500; text-decoration: none; word-break: break-all; &:hover { text-decoration: underline; } }
+.chip-wrap { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-sidebar { order: -1; }
+}

@@ -1,0 +1,53 @@
+<section id="about" class="about-section">
+  <app-section-label text="About Me" />
+
+  <div class="about-grid">
+    <div class="about-main">
+      <h2 appReveal>Passionate builder of<br>enterprise-grade solutions</h2>
+      <p appReveal [revealDelay]="100">
+        I'm a backend-focused .NET Developer based in Surat, Gujarat with 2+ years of hands-on experience
+        at Bigscal Technologies. I specialize in building secure, scalable RESTful APIs using ASP.NET Core
+        and Entity Framework Core, backed by finely tuned SQL Server databases.
+      </p>
+      <p appReveal [revealDelay]="200">
+        Actively expanding into full-stack territory — building Angular modules, integrating Azure services,
+        and managing CI/CD pipelines through Azure DevOps. I believe clean architecture and Agile collaboration
+        are the foundation of every great product.
+      </p>
+
+      <div class="highlights" appReveal [revealDelay]="300">
+        @for (card of highlights; track card.title) {
+          <div class="highlight-card">
+            <div class="h-icon" aria-hidden="true">{{ card.icon }}</div>
+            <h4>{{ card.title }}</h4>
+            <p>{{ card.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <aside class="about-sidebar" appReveal [revealDelay]="150">
+      <div class="sidebar-card">
+        <h4 class="card-label">Quick Info</h4>
+        <div class="info-row"><span>Location</span>  <span>Surat, Gujarat 🇮🇳</span></div>
+        <div class="info-row"><span>Experience</span><span>{{ data.yearsOfExperience }} years</span></div>
+        <div class="info-row"><span>Education</span> <span>B.Tech CSE</span></div>
+        <div class="info-row"><span>CGPA</span>      <span>{{ data.cgpa }} / 10</span></div>
+        <div class="info-row"><span>Status</span>    <span class="open">Open to Work</span></div>
+      </div>
+      <div class="sidebar-card">
+        <h4 class="card-label">Core Stack</h4>
+        <div class="chip-wrap">
+          @for (c of coreChips; track c.label) {
+            <app-chip [label]="c.label" [variant]="c.variant" />
+          }
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <h4 class="card-label">Contact</h4>
+        <div class="info-row"><span>Email</span><a [href]="'mailto:' + data.email" class="link">{{ data.email }}</a></div>
+        <div class="info-row"><span>Phone</span><span>{{ data.phone }}</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
